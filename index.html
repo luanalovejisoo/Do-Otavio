@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Histórias do Vôlei - Acessível</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        :root {
+            --bg-color: #fff;
+            --text-color: #222;
+            --accent: #0057b8;
+            --font-size: 18px;
+        }
+        body {
+            background: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Segoe UI', Arial, sans-serif;
+            font-size: var(--font-size);
+            margin: 0;
+            padding: 0;
+            transition: background 0.3s, color 0.3s;
+        }
+        header {
+            background: var(--accent);
+            color: #fff;
+            padding: 1.5rem 1rem 1rem 1rem;
+            text-align: center;
+            font-size: 2rem;
+            letter-spacing: 2px;
+        }
+        .acessibilidade {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            background: #fff;
+            border: 2px solid var(--accent);
+            border-radius: 8px;
+            box-shadow: 0 2px 8px #0002;
+            z-index: 1000;
+            padding: 0.5rem 1rem;
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+        .acessibilidade button {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            padding: 0.4rem 0.7rem;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .acessibilidade button:hover {
+            background: #003e7e;
+        }
+        main {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px #0001;
+        }
+        .historia {
+            margin-bottom: 2.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: flex-start;
+        }
+        .historia img {
+            max-width: 220px;
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #0002;
+            margin-bottom: 1rem;
+        }
+        .historia-texto {
+            flex: 1 1 300px;
+        }
+        @media (max-width: 700px) {
+            .historia {
+                flex-direction: column;
+                align-items: center;
+            }
+            main {
+                padding: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        Histórias do Vôlei Brasileiro
+    </header>
+    <div class="acessibilidade" aria-label="Menu de acessibilidade">
+        <button id="toggle-theme" aria-label="Clarear ou escurecer a tela">🌗</button>
+        <button id="increase-font" aria-label="Aumentar fonte">A+</button>
+        <button id="decrease-font" aria-label="Diminuir fonte">A-</button>
+    </div>
+    <main>
+        <section class="historia">
+            <img src="1.jpg" alt="Thaísa comemorando em quadra de vôlei">
+            <div class="historia-texto">
+                <h2>Thaísa ganhou tudo e mais um pouco no vôlei.</h2>
+                <p>
+                    Uma das jogadoras mais altas do vôlei mundial de sua geração (1,96m), Thaisa começou a jogar aos 14 anos, no Tijuca Tênis Clube, do Rio, e aos 16 já era campeã mundial juvenil. Aos 18, bi.
+                </p>
+                <p>
+                    No ano seguinte, 2006, já estava na seleção adulta e, a partir de 2007, com vaga cativa.  No ouro olímpico em 2008, ainda era reserva de Fabiana e Walewska, mas logo tomaria o lugar da segunda para não mais sair também do time titular. Em Londres-2012, a dupla de rede do Brasil já era Fabiana e Thaisa, uma das melhores da história do voleibol.
+                </p>
+                <p>
+                    A lista de títulos é enorme. Cinco ouros em oito finais de Grand Prix, duas medalhas em Mundiais (prata em 2010, bronze em 2014), uma prata na Copa dos Campeões de 2009, um ouro e uma prata em Jogos Pan-Americanos, sem contar o que conquistou por clubes como Minas, Osasco, Rexona e Eczacibisi, da Turquia.
+                </p>
+                <p>
+                    Essa única passagem pelo exterior foi traumática. Thaisa voltou machucada, recebeu apoio de Zé Roberto para o tratamento e reforçou o recém-formado time do Barueri. Já de volta ao Minas, anunciou, às vésperas de Tóquio-2020, que estava aposentada da seleção e não iria aos Jogos Olímpicos.
+                </p>
+            </div>
+        </section>
+        <section class="historia">
+            <img src="2.jpg" alt="Carol Gattaz em ação durante partida de vôlei">
+            <div class="historia-texto">
+                <h2>Carol Gattaz e o retorno de Thaísa</h2>
+                <p>
+                    Carol Gattaz a substituiu na campanha da prata, mas a veterana também se machucaria em 2023. Zé Roberto precisava de uma central experiente para o Mundial e Thaisa topou voltar. Seguiu por mais um ano na seleção, para conquistar, novamente como titular, o bronze em Paris. Aos 37 anos, ainda foi a quarta melhor bloqueadora do torneio olímpico.
+                </p>
+            </div>
+        </section>
+    </main>
+    <script>
+        // Tema claro/escuro
+        const root = document.documentElement;
+        let darkMode = false;
+        document.getElementById('toggle-theme').onclick = function() {
+            darkMode = !darkMode;
+            if (darkMode) {
+                root.style.setProperty('--bg-color', '#181c24');
+                root.style.setProperty('--text-color', '#f8f9fa');
+                document.querySelector('main').style.background = '#232a36';
+            } else {
+                root.style.setProperty('--bg-color', '#fff');
+                root.style.setProperty('--text-color', '#222');
+                document.querySelector('main').style.background = '#f8f9fa';
+            }
+        };
+
+        // Aumentar/diminuir fonte
+        let fontSize = 18;
+        document.getElementById('increase-font').onclick = function() {
+            if (fontSize < 28) {
+                fontSize += 2;
+                root.style.setProperty('--font-size', fontSize + 'px');
+            }
+        };
+        document.getElementById('decrease-font').onclick = function() {
+            if (fontSize > 14) {
+                fontSize -= 2;
+                root.style.setProperty('--font-size', fontSize + 'px');
+            }
+        };
+    </script>
